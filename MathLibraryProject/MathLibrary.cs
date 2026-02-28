@@ -84,6 +84,32 @@
             };
         }
 
+        public static double CalculateCircleArea(double radius)
+        {
+            if (radius < 0)
+                throw new ArgumentException("Радиус не может быть отрицательным", nameof(radius));
+
+            return Math.PI * radius * radius;
+        }
+
+        public static double CelsiusToFahrenheit(double celsius)
+        {
+            return (celsius * 9 / 5) + 32;
+        }
+
+        public static double FahrenheitToCelsius(double fahrenheit)
+        {
+            return (fahrenheit - 32) * 5 / 9;
+        }
+
+        public static double CalculateHypotenuse(double sideA, double sideB)
+        {
+            if (sideA <= 0 || sideB <= 0)
+                throw new ArgumentException("Стороны треугольника должны быть положительными");
+
+            return Math.Sqrt(sideA * sideA + sideB * sideB);
+        }
+
         private static void ValidateNumber(double value, string paramName)
         {
             if (double.IsNaN(value) || double.IsInfinity(value))

@@ -25,6 +25,8 @@
         /// </summary>
         /// <param name="n">Число для вычисления факториала</param>
         /// <returns>Факториал числа</returns>
+        private static readonly Dictionary<int, long> FactorialCache = new();
+
         public static long Factorial(int n)
         {
             if (n < 0)
@@ -33,11 +35,19 @@
             if (n > 20)
                 throw new ArgumentException("Слишком большое число для факториала (макс. 20)", nameof(n));
 
+            if (n == 0 || n == 1)
+                return 1;
+
+            if (FactorialCache.TryGetValue(n, out long cachedResult))
+                return cachedResult;
+
             long result = 1;
             for (int i = 2; i <= n; i++)
             {
                 result *= i;
             }
+
+            FactorialCache[n] = result;
             return result;
         }
 
